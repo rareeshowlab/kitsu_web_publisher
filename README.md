@@ -1,47 +1,68 @@
-# Svelte + TS + Vite
+# Kitsu Web Publisher 🦊
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+**[Raree-show Lab](https://rareeshowlab.com)** 에서 제작한 웹 브라우저 미디어 퍼블리싱 도구입니다.
 
-## Recommended IDE Setup
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## 🚀 주요 기능
 
-## Need an official Svelte framework?
+-   **Kitsu 연동**: 자신의 Kitsu 서버 주소와 계정으로 로그인하여 프로젝트 데이터를 불러옵니다.
+-   **간편한 퍼블리시**: 브라우저에서 보고 있는 이미지나 영상 커뮤니케이션을 위해 Kitsu의 특정 프로젝트, 샷(Shot), 태스크(Task)를 선택하여 업로드할 수 있습니다.
+-   **상태 업데이트**: 파일을 게시하면서 태스크의 상태(예: TODO, WIP, REV 등)를 동시에 변경할 수 있습니다.
+-   **미디어 미리보기**: 업로드된 미디어는 Kitsu의 댓글(Comment) 섹션에 미리보기와 함께 게시됩니다.
+-   **컨텍스트 메뉴 지원**: 웹 페이지의 이미지나 영상을 오른쪽 클릭하여 즉시 Kitsu로 보낼 수 있는 통합 메뉴를 제공합니다.
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+## 🛠 기술 스택
 
-## Technical considerations
+-   **Frontend**: [Svelte 5](https://svelte.dev/)
+-   **Bundler**: [Vite](https://vitejs.dev/)
+-   **Language**: [TypeScript](https://www.typescriptlang.org/)
+-   **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+-   **Extension Tooling**: [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin)
 
-**Why use this over SvelteKit?**
+## 📦 시작하기
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+### 개발 모드 설정
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+1.  저장소를 클론합니다.
+    ```bash
+    git clone https://github.com/rareeshowlab/kitsu_web_publisher.git
+    cd kitsu_web_publisher
+    ```
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+2.  의존성 패키지를 설치합니다.
+    ```bash
+    npm install
+    ```
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+3.  개발용 빌드를 실행합니다 (HMR 지원).
+    ```bash
+    npm run dev
+    ```
+    *실행 결과로 프로젝트 루트에 `dist` 폴더가 생성됩니다.*
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+4.  Chrome 브라우저에서 확장 프로그램 페이지(`chrome://extensions/`)를 엽니다.
+5.  **개발자 모드**를 활성화합니다.
+6.  **압축해제된 확장 프로그램을 로드합니다** 버튼을 클릭하고, 프로젝트 내에 생성된 **`dist`** 폴더를 선택합니다.
 
-**Why include `.vscode/extensions.json`?**
+### 빌드
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+프로덕션용 빌드를 생성하려면 다음 명령어를 실행합니다:
+```bash
+npm run build
 ```
+
+## 📂 프로젝트 구조
+
+-   `src/api/`: Kitsu API 통신 로직 (`kitsu.ts`)
+-   `src/content/`: 웹 페이지에 주입되는 컨텐츠 스크립트
+-   `src/background.ts`: 서비스 워커 및 백그라운드 로직
+-   `src/App.svelte`: 확장 프로그램 팝업 UI 메인 컴포넌트
+-   `manifest.json`: Chrome 확장 프로그램 설정 파일
+
+## 🏢 제작 및 유지보수
+
+- **Raree-show Lab** ([rareeshowlab.com](https://rareeshowlab.com))
+
+## 📝 라이선스
+
+이 프로젝트는 [MIT License](LICENSE)에 따라 라이선스가 부여됩니다.
