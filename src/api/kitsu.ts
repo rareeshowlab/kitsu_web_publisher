@@ -23,7 +23,8 @@ export interface KitsuTaskStatus {
 function getApiUrl(host: string, path: string): string {
     const cleanHost = host.replace(/\/+$/, '');
     const cleanPath = path.replace(/^\/+/, '');
-    return `${cleanHost}/api/${cleanPath}`;
+    const separator = cleanPath.includes('?') ? '&' : '?';
+    return `${cleanHost}/api/${cleanPath}${separator}kitsu_client=1`;
 }
 
 export async function login(host: string, email: string, password: string): Promise<string> {

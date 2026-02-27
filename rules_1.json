@@ -13,7 +13,7 @@
             ]
         },
         "condition": {
-            "urlFilter": "|https://*/api/*",
+            "urlFilter": "kitsu_client=1",
             "resourceTypes": [
                 "xmlhttprequest"
             ]
